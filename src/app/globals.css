@@ -13,3 +13,106 @@ html {
   background: rgb(255 255 255 / 0.9);
   color: rgb(10 10 10);
 }
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- JS 進場元素 ---------- */
+/* 由 GSAP 接手顯示；停用 JS 時由下方 noscript 規則還原 */
+.js-reveal {
+  opacity: 0;
+}
+
+/* ---------- 首屏卡片進場（純 CSS，不等 JS，避免延後 LCP） ---------- */
+@keyframes card-reveal {
+  from {
+    clip-path: inset(0% 0% 100% 0%);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes meta-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-eager] [data-frame] {
+  animation: card-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-eager] [data-meta] {
+  animation: meta-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- View Transitions（縮圖 → 內頁 hero 的共享元素轉場） ---------- */
+/* work-hero 由 TransitionLink 在點擊當下掛到被點的縮圖上，內頁 hero 則固定持有 */
+::view-transition-group(work-hero) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 轉場中途加一點模糊，蓋掉縮放過程的像素插值痕跡 */
+::view-transition-image-pair(work-hero) {
+  animation-name: vt-blur;
+  animation-duration: 520ms;
+}
+
+/* 其餘內容單純交叉淡入淡出，讓注意力留在放大的那張圖上 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+
+@keyframes vt-blur {
+  30% {
+    filter: blur(4px);
+  }
+}
+
+/* 頁首在轉場中固定不動，作為視覺錨點 */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* ---------- 降低動態偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-eager] [data-frame] {
+    animation: none;
+  }
+  [data-eager] [data-meta] {
+    animation: meta-reveal 0.4s ease both;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}

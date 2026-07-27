@@ -14,7 +14,9 @@ export default function imageLoader({
   try {
     url = new URL(src);
   } catch {
-    return src;
+    // 同源相對路徑（開發用的 /demo 素材）：靜態檔案伺服器會忽略這個參數，
+    // 但 next/image 需要看到 width 被使用，否則會發出 loader 警告。
+    return `${src}?w=${width}`;
   }
 
   if (url.hostname === "cdn.sanity.io") {

@@ -2,6 +2,7 @@ import { defineQuery } from "next-sanity";
 
 const IMAGE_FIELDS = /* groq */ `
   ...,
+  "url": asset->url,
   "lqip": asset->metadata.lqip,
   "aspectRatio": asset->metadata.dimensions.aspectRatio
 `;

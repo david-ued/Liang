@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CollectionFilter } from "@/components/CollectionFilter";
+import { RevealText } from "@/components/motion/RevealText";
 import { WorkGrid } from "@/components/WorkGrid";
 import { sanityFetch } from "@/sanity/fetch";
 import {
@@ -55,13 +56,26 @@ export default async function CollectionPage({ params }: Props) {
   if (!collection) notFound();
 
   return (
-    <div className="py-8">
+    <div className="pb-8">
+      <section className="pt-10 pb-14 lg:pt-20 lg:pb-20">
+        <RevealText
+          as="h1"
+          className="max-w-3xl text-[clamp(2rem,5vw,3.5rem)] leading-[1] font-medium tracking-tight"
+        >
+          {collection.title}
+        </RevealText>
+        {collection.description && (
+          <RevealText
+            as="p"
+            delay={0.16}
+            className="mt-6 max-w-md text-sm leading-relaxed text-neutral-400"
+          >
+            {collection.description}
+          </RevealText>
+        )}
+      </section>
+
       <CollectionFilter collections={collections} activeSlug={slug} />
-      {collection.description && (
-        <p className="mb-10 max-w-xl text-sm text-neutral-400">
-          {collection.description}
-        </p>
-      )}
       <WorkGrid works={works} />
     </div>
   );

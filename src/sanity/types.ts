@@ -4,6 +4,8 @@ import type { PortableTextBlock } from "next-sanity";
 export type SanityImage = {
   _key?: string;
   asset?: { _ref: string; _type: "reference" };
+  /** 由 GROQ 展開的 CDN 原始網址，尺寸與品質參數由 next/image custom loader 追加 */
+  url?: string | null;
   hotspot?: { x: number; y: number; height: number; width: number } | null;
   crop?: {
     top: number;

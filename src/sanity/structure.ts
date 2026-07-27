@@ -3,11 +3,13 @@ import type { StructureResolver } from "sanity/structure";
 
 export const structure: StructureResolver = (S, context) =>
   S.list()
+    .id("content")
     .title("內容")
     .items([
       // 作品：拖拉排序清單
       orderableDocumentListDeskItem({
         type: "work",
+        id: "orderable-work",
         title: "作品",
         S,
         context,
